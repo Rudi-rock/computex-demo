@@ -4,183 +4,218 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ComputeX — Live Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --navy:#1c2560;
-    --navy-deep:#171d4d;
-    --card:#2a3170;
+    --navy:#12163f;
+    --navy-2:#1c2560;
+    --card-navy:#232c6e;
     --teal:#5fd6c4;
-    --teal-dim:#3a9e91;
-    --blue:#1a6f8f;
-    --blue-dim:#15586f;
-    --bg:#eef2f4;
-    --ink:#1a2035;
-    --muted:#5b6478;
+    --teal-dim:#2f9b8c;
+    --amber:#e8a33d;
+    --amber-dim:#c2822a;
+    --bg:#f2f1ec;
+    --ink:#14172c;
+    --muted:#6b6f85;
     --white:#ffffff;
-    --red:#a4453f;
+    --line:#dfded6;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
   body{
-    font-family:'Georgia', 'Times New Roman', serif;
+    font-family:'IBM Plex Sans',sans-serif;
     background:var(--bg);
     color:var(--ink);
   }
-  .sans{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;}
-  header{
-    background:var(--navy);
-    color:var(--white);
-    padding:28px 40px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
+  .display{font-family:'Fraunces',serif;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:radial-gradient(ellipse at 30% 0%, #1a2166 0%, var(--navy) 55%, #0c0e2c 100%);
+    color:#fff;
+    overflow:hidden;
+    padding-bottom:60px;
   }
-  header .brand{font-size:1.4rem;font-weight:700;}
-  header .brand span{color:var(--teal);}
-  header .tag{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:#a7aee0;}
-  main{max-width:1100px;margin:0 auto;padding:40px 24px 80px;}
-  .eyebrow{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:700;margin-bottom:8px;}
-  h1{font-size:2rem;margin-bottom:6px;}
-  .sub{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--muted);font-size:.95rem;margin-bottom:28px;max-width:640px;}
+  .hero-nav{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:26px 44px;position:relative;z-index:3;
+  }
+  .brand{font-family:'Fraunces',serif;font-weight:600;font-size:1.3rem;letter-spacing:.01em;}
+  .brand span{color:var(--teal);}
+  .tag{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#9aa1d6;}
+
+  #network{position:absolute;inset:0;z-index:1;opacity:.85;}
+
+  .hero-content{
+    position:relative;z-index:3;
+    max-width:640px;
+    padding:70px 44px 20px;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--teal);font-weight:500;margin-bottom:18px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .eyebrow .pulse-dot{
+    width:7px;height:7px;border-radius:50%;background:var(--teal);
+    box-shadow:0 0 0 0 rgba(95,214,196,.6);
+    animation:pulse-ring 2s infinite;
+  }
+  @keyframes pulse-ring{
+    0%{box-shadow:0 0 0 0 rgba(95,214,196,.55);}
+    70%{box-shadow:0 0 0 8px rgba(95,214,196,0);}
+    100%{box-shadow:0 0 0 0 rgba(95,214,196,0);}
+  }
+  .hero h1{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(2.1rem,4.4vw,3.1rem);
+    line-height:1.08;
+    letter-spacing:-.01em;
+    margin-bottom:20px;
+  }
+  .hero h1 em{color:var(--teal);font-style:normal;}
+  .hero p.lead{
+    color:#c3c6e6;font-size:1.02rem;line-height:1.6;margin-bottom:30px;max-width:520px;
+  }
+  .hero-ctas{display:flex;gap:12px;margin-bottom:44px;flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:.9rem;
+    padding:13px 24px;border-radius:8px;border:none;cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease;
+    text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{background:var(--teal);color:var(--navy);}
+  .btn-primary:hover{box-shadow:0 8px 20px rgba(95,214,196,.28);}
+  .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18);}
+  .btn-ghost:hover{background:rgba(255,255,255,.14);}
+
+  .hero-stats{
+    display:flex;gap:36px;padding-top:26px;border-top:1px solid rgba(255,255,255,.14);
+    max-width:520px;flex-wrap:wrap;
+  }
+  .hstat .n{font-family:'IBM Plex Mono',monospace;font-size:1.5rem;font-weight:600;color:#fff;}
+  .hstat .l{font-size:.72rem;color:#9aa1d6;text-transform:uppercase;letter-spacing:.06em;margin-top:2px;}
+
+  /* ---------- MAIN ---------- */
+  main{max-width:1080px;margin:0 auto;padding:70px 24px 90px;}
+  .section-head{margin-bottom:26px;}
+  .section-head .eyebrow{color:var(--amber-dim);}
+  .section-head .eyebrow .pulse-dot{background:var(--amber-dim);animation:none;box-shadow:none;}
+  .section-head h2{
+    font-family:'Fraunces',serif;font-weight:600;font-size:1.9rem;letter-spacing:-.01em;margin-bottom:8px;
+  }
+  .section-head p{color:var(--muted);font-size:.95rem;max-width:560px;line-height:1.55;}
+
   .panel{
     background:var(--white);
-    border-radius:14px;
-    padding:28px;
-    box-shadow:0 6px 18px rgba(20,25,60,.06);
-    margin-bottom:32px;
+    border-radius:16px;
+    padding:32px;
+    border:1px solid var(--line);
+    margin-bottom:36px;
   }
-  .panel h2{font-size:1.15rem;margin-bottom:18px;}
-  form{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;}
-  label{display:block;font-size:.78rem;font-weight:600;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em;}
+  .panel h3{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:600;margin-bottom:20px;}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  label{display:block;font-size:.7rem;font-weight:600;color:var(--muted);margin-bottom:7px;text-transform:uppercase;letter-spacing:.06em;font-family:'IBM Plex Mono',monospace;}
   input,select{
-    width:100%;
-    padding:10px 12px;
-    border:1px solid #d7dce3;
-    border-radius:8px;
-    font-size:.9rem;
-    font-family:inherit;
-    background:#fafbfc;
+    width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:9px;
+    font-size:.92rem;font-family:'IBM Plex Sans',sans-serif;background:#fbfbf9;
+    transition:border-color .15s;
   }
+  input:focus,select:focus{outline:none;border-color:var(--teal-dim);}
   .full{grid-column:1/-1;}
-  button{
-    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
-    background:var(--blue);
-    color:#fff;
-    border:none;
-    padding:13px 22px;
-    border-radius:8px;
-    font-size:.92rem;
-    font-weight:700;
-    cursor:pointer;
+  button.submit{
+    font-family:'IBM Plex Sans',sans-serif;background:var(--navy-2);color:#fff;border:none;
+    padding:14px 24px;border-radius:9px;font-size:.9rem;font-weight:600;cursor:pointer;
     transition:background .15s;
   }
-  button:hover{background:var(--blue-dim);}
-  button:disabled{opacity:.6;cursor:not-allowed;}
+  button.submit:hover{background:var(--navy);}
+  button.submit:disabled{opacity:.6;cursor:not-allowed;}
 
-  #routing{
-    display:none;
-    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
-    margin-top:22px;
-    padding:20px;
-    background:#f4f6f8;
-    border-radius:10px;
-  }
-  .step-row{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:.88rem;color:var(--muted);}
+  #routing{display:none;margin-top:22px;padding:20px 22px;background:#f6f6f2;border-radius:11px;}
+  .step-row{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:.86rem;color:var(--muted);font-family:'IBM Plex Mono',monospace;}
   .step-row.active{color:var(--ink);font-weight:600;}
-  .dot{width:9px;height:9px;border-radius:50%;background:#d7dce3;flex-shrink:0;}
-  .step-row.active .dot{background:var(--teal-dim);}
-  .step-row.done .dot{background:var(--blue);}
+  .dot{width:8px;height:8px;border-radius:50%;background:#d7d6cc;flex-shrink:0;}
+  .step-row.active .dot{background:var(--amber-dim);}
+  .step-row.done .dot{background:var(--teal-dim);}
 
-  #result{
-    display:none;
-    margin-top:18px;
-    padding:18px 20px;
-    background:var(--navy);
-    color:#fff;
-    border-radius:10px;
-    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
-  }
-  #result .title{color:var(--teal);font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;}
-  #result .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:12px;}
-  #result .grid div{background:rgba(255,255,255,.06);padding:10px 12px;border-radius:8px;}
-  #result .grid .k{font-size:.7rem;color:#a7aee0;text-transform:uppercase;letter-spacing:.05em;}
-  #result .grid .v{font-size:1rem;font-weight:700;margin-top:2px;}
+  #result{display:none;margin-top:18px;padding:22px 24px;background:var(--navy);color:#fff;border-radius:12px;}
+  #result .title{color:var(--teal);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;font-family:'IBM Plex Mono',monospace;}
+  #result .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:14px;}
+  #result .grid div{background:rgba(255,255,255,.07);padding:12px 14px;border-radius:9px;}
+  #result .grid .k{font-size:.66rem;color:#9aa1d6;text-transform:uppercase;letter-spacing:.05em;font-family:'IBM Plex Mono',monospace;}
+  #result .grid .v{font-size:1.05rem;font-weight:600;margin-top:3px;font-family:'IBM Plex Mono',monospace;}
 
-  .stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px;}
-  .stat{
-    background:var(--white);
-    border-radius:12px;
-    padding:20px;
-    text-align:center;
-    box-shadow:0 4px 12px rgba(20,25,60,.05);
-    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
-  }
-  .stat .num{font-size:1.6rem;font-weight:800;color:var(--navy);}
-  .stat .lbl{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:4px;}
+  .stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:36px;}
+  .stat{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center;transition:transform .18s ease;}
+  .stat:hover{transform:translateY(-3px);}
+  .stat .num{font-family:'IBM Plex Mono',monospace;font-size:1.7rem;font-weight:600;color:var(--navy-2);}
+  .stat .lbl{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:5px;}
 
-  table{width:100%;border-collapse:collapse;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:.86rem;}
-  th{
-    text-align:left;
-    padding:10px 12px;
-    background:var(--navy);
-    color:#fff;
-    font-size:.7rem;
-    text-transform:uppercase;
-    letter-spacing:.05em;
-  }
-  th:first-child{border-radius:8px 0 0 0;}
-  th:last-child{border-radius:0 8px 0 0;}
-  td{padding:11px 12px;border-bottom:1px solid #eef0f3;color:var(--ink);}
-  .badge{
-    display:inline-block;
-    padding:3px 10px;
-    border-radius:20px;
-    font-size:.72rem;
-    font-weight:700;
-  }
-  .badge.online{background:#e2f6f0;color:#1a8f6f;}
-  .badge.busy{background:#fdf1de;color:#b5760f;}
-  .badge.running{background:#e6f1fb;color:var(--blue);}
-  .badge.queued{background:#f1f1f5;color:var(--muted);}
-  .bar-bg{background:#eef0f3;border-radius:6px;height:6px;width:100px;overflow:hidden;}
+  table{width:100%;border-collapse:collapse;font-size:.86rem;}
+  th{text-align:left;padding:11px 14px;background:var(--navy-2);color:#fff;font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;font-family:'IBM Plex Mono',monospace;font-weight:500;}
+  th:first-child{border-radius:9px 0 0 9px;}
+  th:last-child{border-radius:0 9px 9px 0;}
+  td{padding:12px 14px;border-bottom:1px solid #f0efe9;color:var(--ink);}
+  tr:last-child td{border-bottom:none;}
+  .badge{display:inline-block;padding:3px 11px;border-radius:20px;font-size:.7rem;font-weight:600;font-family:'IBM Plex Mono',monospace;}
+  .badge.online{background:#e2f6ef;color:#178a6c;}
+  .badge.busy{background:#fbf0dc;color:var(--amber-dim);}
+  .badge.running{background:#e6ecfa;color:var(--navy-2);}
+  .badge.queued{background:#f1f0ea;color:var(--muted);}
+  .bar-bg{background:#f0efe9;border-radius:6px;height:6px;width:100px;overflow:hidden;}
   .bar-fill{height:100%;background:var(--teal-dim);}
-  footer{
-    text-align:center;
-    padding:26px;
-    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
-    color:var(--muted);
-    font-size:.78rem;
-  }
-  .note{
-    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
-    font-size:.78rem;
-    color:var(--muted);
-    background:#f4f6f8;
-    border-radius:8px;
-    padding:10px 14px;
-    margin-bottom:28px;
-  }
-  @media(max-width:640px){
+
+  footer{text-align:center;padding:30px;color:var(--muted);font-size:.78rem;border-top:1px solid var(--line);}
+  .note{font-size:.8rem;color:var(--muted);background:#eceae1;border-radius:10px;padding:14px 18px;margin-bottom:10px;font-family:'IBM Plex Mono',monospace;line-height:1.6;}
+
+  @media(max-width:680px){
     form{grid-template-columns:1fr;}
     .stat-row{grid-template-columns:1fr 1fr;}
     #result .grid{grid-template-columns:1fr;}
-    table{font-size:.76rem;}
+    .hero-stats{gap:22px;}
+    .hero-content{padding:50px 22px 10px;}
   }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="brand">Compute<span>X</span></div>
-  <div class="tag">Ideathon 2026 · Live Prototype</div>
-</header>
+<section class="hero">
+  <canvas id="network"></canvas>
+  <nav class="hero-nav">
+    <div class="brand">Compute<span>X</span></div>
+    <div class="tag">Ideathon 2026 · Live Prototype</div>
+  </nav>
+  <div class="hero-content">
+    <div class="eyebrow"><span class="pulse-dot"></span>312 GPUs online right now</div>
+    <h1>Every idle GPU in India, <em>one intelligent network.</em></h1>
+    <p class="lead">This is a working prototype of the ComputeX scheduler — submit a real job spec below and watch it get routed across a simulated pool of institutional GPUs in real time.</p>
+    <div class="hero-ctas">
+      <a href="#submit" class="btn btn-primary">Try the scheduler ↓</a>
+      <a href="#dashboard" class="btn btn-ghost">View network status</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="n">312</div><div class="l">GPUs Pooled</div></div>
+      <div class="hstat"><div class="n">8</div><div class="l">Partner Institutions</div></div>
+      <div class="hstat"><div class="n">₹94/hr</div><div class="l">Avg Spot Price</div></div>
+    </div>
+  </div>
+</section>
 
 <main>
-  <div class="eyebrow">Job Submission</div>
-  <h1>Submit a job to the network</h1>
-  <p class="sub">This is a functional front-end prototype of the ComputeX scheduler flow. Submissions here are routed by a simulated scoring model against a mock GPU pool — not connected to live hardware yet.</p>
+  <div class="section-head" id="submit">
+    <div class="eyebrow"><span class="pulse-dot"></span>Job Submission</div>
+    <h2>Submit a job to the network</h2>
+    <p>Fill in a job spec the way a researcher or startup would. The scheduler scores live candidate nodes on reliability, latency, and cost, then assigns the job — this flow is fully interactive.</p>
+  </div>
 
   <div class="panel">
-    <h2>New Job Spec</h2>
+    <h3>New Job Spec</h3>
     <form id="jobForm">
       <div>
         <label>Job Name</label>
@@ -213,7 +248,7 @@
         </select>
       </div>
       <div class="full">
-        <button type="submit" id="submitBtn">Submit Job to Scheduler →</button>
+        <button type="submit" class="submit" id="submitBtn">Submit Job to Scheduler →</button>
       </div>
     </form>
 
@@ -226,7 +261,7 @@
 
     <div id="result">
       <div class="title">✓ Job Scheduled</div>
-      <div id="resultText" style="font-size:.92rem;"></div>
+      <div id="resultText" style="font-size:.92rem;line-height:1.5;"></div>
       <div class="grid">
         <div><div class="k">Assigned Node</div><div class="v" id="rNode">—</div></div>
         <div><div class="k">Reliability Score</div><div class="v" id="rScore">—</div></div>
@@ -235,8 +270,11 @@
     </div>
   </div>
 
-  <div class="eyebrow">Network Status</div>
-  <h1 style="margin-bottom:20px;">Scheduler Dashboard</h1>
+  <div class="section-head" id="dashboard">
+    <div class="eyebrow"><span class="pulse-dot"></span>Network Status</div>
+    <h2>Scheduler dashboard</h2>
+    <p>A live view of the GPU pool and active job queue, as an operator or partner institution would see it.</p>
+  </div>
 
   <div class="stat-row">
     <div class="stat"><div class="num">312</div><div class="lbl">GPUs in Pool</div></div>
@@ -246,35 +284,95 @@
   </div>
 
   <div class="panel">
-    <h2>GPU Provider Nodes</h2>
+    <h3>GPU Provider Nodes</h3>
     <table>
-      <thead>
-        <tr><th>Node</th><th>Institution</th><th>GPU Type</th><th>Utilization</th><th>Status</th></tr>
-      </thead>
+      <thead><tr><th>Node</th><th>Institution</th><th>GPU Type</th><th>Utilization</th><th>Status</th></tr></thead>
       <tbody id="nodeTable"></tbody>
     </table>
   </div>
 
   <div class="panel">
-    <h2>Live Job Queue</h2>
+    <h3>Live Job Queue</h3>
     <table>
-      <thead>
-        <tr><th>Job</th><th>Tier</th><th>GPUs</th><th>Node</th><th>Status</th></tr>
-      </thead>
+      <thead><tr><th>Job</th><th>Tier</th><th>GPUs</th><th>Node</th><th>Status</th></tr></thead>
       <tbody id="jobTable"></tbody>
     </table>
   </div>
 
-  <div class="note">Prototype note: GPU pool, pricing, and job data on this page are simulated to demonstrate the scheduling flow and UI — this is a front-end concept demo built for the ComputeX pitch, not a production system.</div>
+  <div class="note">Prototype note: GPU pool, pricing, and job data on this page are simulated to demonstrate the scheduling flow and UI — a front-end concept demo built for the ComputeX pitch, not yet connected to production hardware.</div>
 </main>
 
 <footer>ComputeX — India's Distributed AI Compute Infrastructure · Team Hackshastra · Ideathon 2026</footer>
 
 <script>
+/* ---------- network map canvas ---------- */
+const canvas = document.getElementById('network');
+const ctx = canvas.getContext('2d');
+let W, H, nodes = [];
+
+function resize(){
+  const hero = document.querySelector('.hero');
+  W = canvas.width = hero.offsetWidth;
+  H = canvas.height = hero.offsetHeight;
+}
+function initNodes(){
+  nodes = [];
+  const count = W < 700 ? 16 : 30;
+  for(let i=0;i<count;i++){
+    nodes.push({
+      x: Math.random()*W,
+      y: Math.random()*H,
+      r: Math.random()*1.6+1.2,
+      phase: Math.random()*Math.PI*2,
+      speedX:(Math.random()-0.5)*0.12,
+      speedY:(Math.random()-0.5)*0.12
+    });
+  }
+}
+function draw(t){
+  ctx.clearRect(0,0,W,H);
+  // connections
+  for(let i=0;i<nodes.length;i++){
+    for(let j=i+1;j<nodes.length;j++){
+      const a=nodes[i], b=nodes[j];
+      const d = Math.hypot(a.x-b.x, a.y-b.y);
+      if(d < 190){
+        ctx.strokeStyle = `rgba(120,140,220,${0.16*(1-d/190)})`;
+        ctx.lineWidth=1;
+        ctx.beginPath();
+        ctx.moveTo(a.x,a.y);
+        ctx.lineTo(b.x,b.y);
+        ctx.stroke();
+      }
+    }
+  }
+  // nodes
+  nodes.forEach(n=>{
+    n.x += n.speedX;
+    n.y += n.speedY;
+    if(n.x<0||n.x>W) n.speedX*=-1;
+    if(n.y<0||n.y>H) n.speedY*=-1;
+    const pulse = Math.sin(t/700 + n.phase)*0.5+0.5;
+    const glow = 0.5 + pulse*0.5;
+    ctx.beginPath();
+    ctx.arc(n.x,n.y,n.r+pulse*1.3,0,Math.PI*2);
+    ctx.fillStyle = `rgba(95,214,196,${0.35*glow})`;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(n.x,n.y,n.r,0,Math.PI*2);
+    ctx.fillStyle = `rgba(210,225,255,${0.7+0.3*glow})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(draw);
+}
+resize(); initNodes();
+window.addEventListener('resize', ()=>{resize(); initNodes();});
+requestAnimationFrame(draw);
+
+/* ---------- data tables ---------- */
 const institutions = ["IIT Bhubaneswar","SRM KTR","IIT Madras","BITS Pilani","IIT Delhi","VIT Vellore","IIT Kharagpur","Anna University"];
 const gpuTypes = ["A100 80GB","H100 SXM","RTX 4090","A6000","L40S"];
 const statuses = ["online","online","online","busy","online"];
-
 function rand(arr){return arr[Math.floor(Math.random()*arr.length)];}
 function randInt(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
 
@@ -285,7 +383,7 @@ function renderNodes(){
     const util = randInt(20,97);
     const status = rand(statuses);
     rows += `<tr>
-      <td>node-${(1000+i).toString(36)}</td>
+      <td class="mono">node-${(1000+i).toString(36)}</td>
       <td>${institutions[i % institutions.length]}</td>
       <td>${rand(gpuTypes)}</td>
       <td><div class="bar-bg"><div class="bar-fill" style="width:${util}%"></div></div></td>
@@ -294,7 +392,6 @@ function renderNodes(){
   }
   tbody.innerHTML = rows;
 }
-
 const sampleJobs = [
   ["bert-classifier-v2","Spot",1,"node-uz3","running"],
   ["vit-pretrain","Reserved",4,"node-a91","running"],
@@ -302,26 +399,20 @@ const sampleJobs = [
   ["gpt-eval-suite","Enterprise",8,"node-x02","running"],
   ["yolo-v9-train","Reserved",2,"node-p17","running"],
 ];
-
 function renderJobs(){
-  const tbody = document.getElementById('jobTable');
-  tbody.innerHTML = sampleJobs.map(j => `<tr>
-    <td>${j[0]}</td><td>${j[1]}</td><td>${j[2]}</td><td>${j[3]}</td>
+  document.getElementById('jobTable').innerHTML = sampleJobs.map(j => `<tr>
+    <td>${j[0]}</td><td>${j[1]}</td><td>${j[2]}</td><td class="mono">${j[3]}</td>
     <td><span class="badge ${j[4]}">${j[4]}</span></td>
   </tr>`).join('');
 }
+renderNodes(); renderJobs();
 
-renderNodes();
-renderJobs();
-
-// gently animate active job counter
 setInterval(()=>{
   const el = document.getElementById('jobCounter');
-  const cur = parseInt(el.textContent);
-  el.textContent = cur + randInt(-1,1);
+  el.textContent = parseInt(el.textContent) + randInt(-1,1);
 }, 3500);
 
-// job submission flow
+/* ---------- job submission flow ---------- */
 const form = document.getElementById('jobForm');
 const routing = document.getElementById('routing');
 const result = document.getElementById('result');
@@ -339,14 +430,9 @@ form.addEventListener('submit', function(e){
 
   let i = 0;
   const interval = setInterval(()=>{
-    if(i > 0) steps[i-1].classList.remove('active'), steps[i-1].classList.add('done');
-    if(i < steps.length){
-      steps[i].classList.add('active');
-      i++;
-    } else {
-      clearInterval(interval);
-      finishRouting();
-    }
+    if(i > 0){ steps[i-1].classList.remove('active'); steps[i-1].classList.add('done'); }
+    if(i < steps.length){ steps[i].classList.add('active'); i++; }
+    else { clearInterval(interval); finishRouting(); }
   }, 650);
 });
 
