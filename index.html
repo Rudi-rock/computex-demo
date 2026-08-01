@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ComputeX — Live Demo</title>
+<style>
+  :root{
+    --navy:#1c2560;
+    --navy-deep:#171d4d;
+    --card:#2a3170;
+    --teal:#5fd6c4;
+    --teal-dim:#3a9e91;
+    --blue:#1a6f8f;
+    --blue-dim:#15586f;
+    --bg:#eef2f4;
+    --ink:#1a2035;
+    --muted:#5b6478;
+    --white:#ffffff;
+    --red:#a4453f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Georgia', 'Times New Roman', serif;
+    background:var(--bg);
+    color:var(--ink);
+  }
+  .sans{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;}
+  header{
+    background:var(--navy);
+    color:var(--white);
+    padding:28px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  header .brand{font-size:1.4rem;font-weight:700;}
+  header .brand span{color:var(--teal);}
+  header .tag{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:#a7aee0;}
+  main{max-width:1100px;margin:0 auto;padding:40px 24px 80px;}
+  .eyebrow{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:700;margin-bottom:8px;}
+  h1{font-size:2rem;margin-bottom:6px;}
+  .sub{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--muted);font-size:.95rem;margin-bottom:28px;max-width:640px;}
+  .panel{
+    background:var(--white);
+    border-radius:14px;
+    padding:28px;
+    box-shadow:0 6px 18px rgba(20,25,60,.06);
+    margin-bottom:32px;
+  }
+  .panel h2{font-size:1.15rem;margin-bottom:18px;}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;}
+  label{display:block;font-size:.78rem;font-weight:600;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em;}
+  input,select{
+    width:100%;
+    padding:10px 12px;
+    border:1px solid #d7dce3;
+    border-radius:8px;
+    font-size:.9rem;
+    font-family:inherit;
+    background:#fafbfc;
+  }
+  .full{grid-column:1/-1;}
+  button{
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    background:var(--blue);
+    color:#fff;
+    border:none;
+    padding:13px 22px;
+    border-radius:8px;
+    font-size:.92rem;
+    font-weight:700;
+    cursor:pointer;
+    transition:background .15s;
+  }
+  button:hover{background:var(--blue-dim);}
+  button:disabled{opacity:.6;cursor:not-allowed;}
+
+  #routing{
+    display:none;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    margin-top:22px;
+    padding:20px;
+    background:#f4f6f8;
+    border-radius:10px;
+  }
+  .step-row{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:.88rem;color:var(--muted);}
+  .step-row.active{color:var(--ink);font-weight:600;}
+  .dot{width:9px;height:9px;border-radius:50%;background:#d7dce3;flex-shrink:0;}
+  .step-row.active .dot{background:var(--teal-dim);}
+  .step-row.done .dot{background:var(--blue);}
+
+  #result{
+    display:none;
+    margin-top:18px;
+    padding:18px 20px;
+    background:var(--navy);
+    color:#fff;
+    border-radius:10px;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  }
+  #result .title{color:var(--teal);font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;}
+  #result .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:12px;}
+  #result .grid div{background:rgba(255,255,255,.06);padding:10px 12px;border-radius:8px;}
+  #result .grid .k{font-size:.7rem;color:#a7aee0;text-transform:uppercase;letter-spacing:.05em;}
+  #result .grid .v{font-size:1rem;font-weight:700;margin-top:2px;}
+
+  .stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px;}
+  .stat{
+    background:var(--white);
+    border-radius:12px;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 4px 12px rgba(20,25,60,.05);
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  }
+  .stat .num{font-size:1.6rem;font-weight:800;color:var(--navy);}
+  .stat .lbl{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:4px;}
+
+  table{width:100%;border-collapse:collapse;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:.86rem;}
+  th{
+    text-align:left;
+    padding:10px 12px;
+    background:var(--navy);
+    color:#fff;
+    font-size:.7rem;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+  }
+  th:first-child{border-radius:8px 0 0 0;}
+  th:last-child{border-radius:0 8px 0 0;}
+  td{padding:11px 12px;border-bottom:1px solid #eef0f3;color:var(--ink);}
+  .badge{
+    display:inline-block;
+    padding:3px 10px;
+    border-radius:20px;
+    font-size:.72rem;
+    font-weight:700;
+  }
+  .badge.online{background:#e2f6f0;color:#1a8f6f;}
+  .badge.busy{background:#fdf1de;color:#b5760f;}
+  .badge.running{background:#e6f1fb;color:var(--blue);}
+  .badge.queued{background:#f1f1f5;color:var(--muted);}
+  .bar-bg{background:#eef0f3;border-radius:6px;height:6px;width:100px;overflow:hidden;}
+  .bar-fill{height:100%;background:var(--teal-dim);}
+  footer{
+    text-align:center;
+    padding:26px;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    color:var(--muted);
+    font-size:.78rem;
+  }
+  .note{
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    font-size:.78rem;
+    color:var(--muted);
+    background:#f4f6f8;
+    border-radius:8px;
+    padding:10px 14px;
+    margin-bottom:28px;
+  }
+  @media(max-width:640px){
+    form{grid-template-columns:1fr;}
+    .stat-row{grid-template-columns:1fr 1fr;}
+    #result .grid{grid-template-columns:1fr;}
+    table{font-size:.76rem;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Compute<span>X</span></div>
+  <div class="tag">Ideathon 2026 · Live Prototype</div>
+</header>
+
+<main>
+  <div class="eyebrow">Job Submission</div>
+  <h1>Submit a job to the network</h1>
+  <p class="sub">This is a functional front-end prototype of the ComputeX scheduler flow. Submissions here are routed by a simulated scoring model against a mock GPU pool — not connected to live hardware yet.</p>
+
+  <div class="panel">
+    <h2>New Job Spec</h2>
+    <form id="jobForm">
+      <div>
+        <label>Job Name</label>
+        <input type="text" id="jobName" placeholder="e.g. resnet-finetune-01" value="llama3-lora-finetune">
+      </div>
+      <div>
+        <label>Workload Type</label>
+        <select id="workloadType">
+          <option>LLM Fine-tuning</option>
+          <option>Vision Model Training</option>
+          <option>Inference Batch Job</option>
+          <option>Research Experiment</option>
+        </select>
+      </div>
+      <div>
+        <label>GPUs Required</label>
+        <select id="gpuCount">
+          <option>1</option>
+          <option selected>2</option>
+          <option>4</option>
+          <option>8</option>
+        </select>
+      </div>
+      <div>
+        <label>Tier</label>
+        <select id="tier">
+          <option>Spot (cheapest, interruptible)</option>
+          <option selected>Reserved (guaranteed)</option>
+          <option>Enterprise (dedicated + SLA)</option>
+        </select>
+      </div>
+      <div class="full">
+        <button type="submit" id="submitBtn">Submit Job to Scheduler →</button>
+      </div>
+    </form>
+
+    <div id="routing">
+      <div class="step-row" data-step="1"><div class="dot"></div> Validating job spec…</div>
+      <div class="step-row" data-step="2"><div class="dot"></div> Scanning live GPU pool for candidates…</div>
+      <div class="step-row" data-step="3"><div class="dot"></div> Scoring nodes on reliability, latency & cost…</div>
+      <div class="step-row" data-step="4"><div class="dot"></div> Assigning job and provisioning container…</div>
+    </div>
+
+    <div id="result">
+      <div class="title">✓ Job Scheduled</div>
+      <div id="resultText" style="font-size:.92rem;"></div>
+      <div class="grid">
+        <div><div class="k">Assigned Node</div><div class="v" id="rNode">—</div></div>
+        <div><div class="k">Reliability Score</div><div class="v" id="rScore">—</div></div>
+        <div><div class="k">Est. Cost</div><div class="v" id="rCost">—</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="eyebrow">Network Status</div>
+  <h1 style="margin-bottom:20px;">Scheduler Dashboard</h1>
+
+  <div class="stat-row">
+    <div class="stat"><div class="num">312</div><div class="lbl">GPUs in Pool</div></div>
+    <div class="stat"><div class="num">78%</div><div class="lbl">Utilization</div></div>
+    <div class="stat"><div class="num" id="jobCounter">47</div><div class="lbl">Active Jobs</div></div>
+    <div class="stat"><div class="num">₹94/hr</div><div class="lbl">Avg. Spot Price</div></div>
+  </div>
+
+  <div class="panel">
+    <h2>GPU Provider Nodes</h2>
+    <table>
+      <thead>
+        <tr><th>Node</th><th>Institution</th><th>GPU Type</th><th>Utilization</th><th>Status</th></tr>
+      </thead>
+      <tbody id="nodeTable"></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>Live Job Queue</h2>
+    <table>
+      <thead>
+        <tr><th>Job</th><th>Tier</th><th>GPUs</th><th>Node</th><th>Status</th></tr>
+      </thead>
+      <tbody id="jobTable"></tbody>
+    </table>
+  </div>
+
+  <div class="note">Prototype note: GPU pool, pricing, and job data on this page are simulated to demonstrate the scheduling flow and UI — this is a front-end concept demo built for the ComputeX pitch, not a production system.</div>
+</main>
+
+<footer>ComputeX — India's Distributed AI Compute Infrastructure · Team Hackshastra · Ideathon 2026</footer>
+
+<script>
+const institutions = ["IIT Bhubaneswar","SRM KTR","IIT Madras","BITS Pilani","IIT Delhi","VIT Vellore","IIT Kharagpur","Anna University"];
+const gpuTypes = ["A100 80GB","H100 SXM","RTX 4090","A6000","L40S"];
+const statuses = ["online","online","online","busy","online"];
+
+function rand(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function randInt(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+
+function renderNodes(){
+  const tbody = document.getElementById('nodeTable');
+  let rows = '';
+  for(let i=0;i<8;i++){
+    const util = randInt(20,97);
+    const status = rand(statuses);
+    rows += `<tr>
+      <td>node-${(1000+i).toString(36)}</td>
+      <td>${institutions[i % institutions.length]}</td>
+      <td>${rand(gpuTypes)}</td>
+      <td><div class="bar-bg"><div class="bar-fill" style="width:${util}%"></div></div></td>
+      <td><span class="badge ${status}">${status}</span></td>
+    </tr>`;
+  }
+  tbody.innerHTML = rows;
+}
+
+const sampleJobs = [
+  ["bert-classifier-v2","Spot",1,"node-uz3","running"],
+  ["vit-pretrain","Reserved",4,"node-a91","running"],
+  ["stable-diff-batch","Spot",2,"node-k44","queued"],
+  ["gpt-eval-suite","Enterprise",8,"node-x02","running"],
+  ["yolo-v9-train","Reserved",2,"node-p17","running"],
+];
+
+function renderJobs(){
+  const tbody = document.getElementById('jobTable');
+  tbody.innerHTML = sampleJobs.map(j => `<tr>
+    <td>${j[0]}</td><td>${j[1]}</td><td>${j[2]}</td><td>${j[3]}</td>
+    <td><span class="badge ${j[4]}">${j[4]}</span></td>
+  </tr>`).join('');
+}
+
+renderNodes();
+renderJobs();
+
+// gently animate active job counter
+setInterval(()=>{
+  const el = document.getElementById('jobCounter');
+  const cur = parseInt(el.textContent);
+  el.textContent = cur + randInt(-1,1);
+}, 3500);
+
+// job submission flow
+const form = document.getElementById('jobForm');
+const routing = document.getElementById('routing');
+const result = document.getElementById('result');
+const submitBtn = document.getElementById('submitBtn');
+
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  result.style.display = 'none';
+  routing.style.display = 'block';
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Scheduling…';
+
+  const steps = document.querySelectorAll('.step-row');
+  steps.forEach(s => s.classList.remove('active','done'));
+
+  let i = 0;
+  const interval = setInterval(()=>{
+    if(i > 0) steps[i-1].classList.remove('active'), steps[i-1].classList.add('done');
+    if(i < steps.length){
+      steps[i].classList.add('active');
+      i++;
+    } else {
+      clearInterval(interval);
+      finishRouting();
+    }
+  }, 650);
+});
+
+function finishRouting(){
+  const node = 'node-' + Math.random().toString(36).substring(2,6);
+  const institution = rand(institutions);
+  const gpu = rand(gpuTypes);
+  const score = (Math.random()*1.5+8).toFixed(1);
+  const tier = document.getElementById('tier').value;
+  const gpuCount = document.getElementById('gpuCount').value;
+  const baseRate = tier.includes('Spot') ? 90 : tier.includes('Enterprise') ? 210 : 140;
+  const cost = (baseRate * gpuCount).toFixed(0);
+  const jobName = document.getElementById('jobName').value || 'untitled-job';
+
+  document.getElementById('resultText').textContent =
+    `"${jobName}" matched to a ${gpu} node at ${institution} — selected for the best combination of reliability, latency and cost across ${randInt(280,330)} candidate GPUs.`;
+  document.getElementById('rNode').textContent = node + ' · ' + institution;
+  document.getElementById('rScore').textContent = score + ' / 10';
+  document.getElementById('rCost').textContent = '₹' + cost + '/hr';
+
+  result.style.display = 'block';
+  submitBtn.disabled = false;
+  submitBtn.textContent = 'Submit Job to Scheduler →';
+}
+</script>
+
+</body>
+</html>
